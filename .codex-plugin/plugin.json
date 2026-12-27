@@ -1,0 +1,20 @@
+{
+  "name": "ultracode",
+  "version": "1.0.0",
+  "license": "LicenseRef-MITNC-1.0",
+  "description": "Unrestricted multi-agent orchestration plugin: barrier-free pipelines, worktree diff rescue, cross-process resource locks, and zero vendor whitelists.",
+  "skills": "./skills/",
+  "hooks": "./hooks/claude-codex-hooks.json",
+  "interface": {
+    "displayName": "Ultracode",
+    "shortDescription": "Unrestricted max-capability orchestration",
+    "longDescription": "Deterministic multi-agent workflows with atomic checkpointing, worktree patch rescue, adversarial verification, and zero vendor model/concurrency gatekeeping.",
+    "category": "Productivity",
+    "capabilities": ["Instructions", "Lifecycle hooks", "Workflow runtime"],
+    "defaultPrompt": [
+      "Use Ultracode to run a multi-perspective Find -> Refute -> Critic audit.",
+      "Use Ultracode Migrate paradigm with E2E Test Recipe and isolated worktrees.",
+      "/ultracode resume"
+    ]
+  }
+}

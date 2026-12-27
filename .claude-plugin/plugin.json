@@ -1,0 +1,25 @@
+{
+  "name": "ultracode",
+  "version": "1.0.0",
+  "license": "LicenseRef-MITNC-1.0",
+  "description": "Unrestricted ponytail-class multi-agent orchestration plugin: deterministic streaming pipelines, mid-run worktree diff rescue, cross-process resource locks, and zero Anthropic vendor gates.",
+  "hooks": [
+    "./hooks/claude-codex-hooks.json",
+    "./hooks/ultracode-ledger-hooks.json"
+  ],
+  "skills": "./skills/",
+  "userConfig": {
+    "defaultMode": {
+      "type": "string",
+      "title": "Default Ultracode mode",
+      "description": "Initial mode for new sessions: max | on | off.",
+      "default": "max"
+    },
+    "maxConcurrency": {
+      "type": "number",
+      "title": "Max concurrent agents",
+      "description": "Unrestricted concurrency pool size (overrides Claude Code's 6/16 default ceiling).",
+      "default": 12
+    }
+  }
+}

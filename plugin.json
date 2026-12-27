@@ -1,0 +1,11 @@
+{
+  "name": "ultracode",
+  "displayName": "Ultracode (Unrestricted v1.0)",
+  "version": "1.0.0",
+  "description": "Unrestricted cross-host deterministic workflow orchestration (v1.0): zero vendor whitelists or 6/16 caps, atomic checkpointing + worktree diff rescue, cross-process resource locks, barrier-free stream_pipeline, 3-state skeptic_panel, and 4 physically scoped agents.",
+  "suggestedPrompts": [
+    "ultracode 多视角窄分片深挖当前仓库隐患，无屏障流式证伪并自动落盘检查点",
+    "ultracode 先定 E2E 验证配方，再用隔离工作区+中途补丁抢救并行实现与复审",
+    "ultracode 组建多立场方案评委团独立设计架构，打分嫁接最优方案"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ultracode",
+  "version": "1.0.0",
+  "description": "Unrestricted cross-host multi-agent orchestration plugin with checkpointing and worktree diff rescue.",
+  "contextFileName": "AGENTS.md"
+}

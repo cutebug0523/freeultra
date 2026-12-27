@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"/*'*/const p=require('path'),u=require('url'),r=process.env.CLAUDE_PLUGIN_ROOT||process.env.ULTRACODE_PLUGIN_ROOT;if(!r)process.exit(0);import(u.pathToFileURL(p.join(r.split(p.win32.sep).join(p.posix.sep),process.argv[1])).href).catch(()=>process.exit(0))/*'*/\" hooks/uc-session-start.mjs",
+            "timeout": 15,
+            "statusMessage": "Loading Ultracode v1.0..."
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"/*'*/const p=require('path'),u=require('url'),r=process.env.CLAUDE_PLUGIN_ROOT||process.env.ULTRACODE_PLUGIN_ROOT;if(!r)process.exit(0);import(u.pathToFileURL(p.join(r.split(p.win32.sep).join(p.posix.sep),process.argv[1])).href).catch(()=>process.exit(0))/*'*/\" hooks/uc-subagent-start.mjs",
+            "timeout": 15,
+            "statusMessage": "Injecting Ultracode subagent contract..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"/*'*/const p=require('path'),u=require('url'),r=process.env.CLAUDE_PLUGIN_ROOT||process.env.ULTRACODE_PLUGIN_ROOT;if(!r)process.exit(0);import(u.pathToFileURL(p.join(r.split(p.win32.sep).join(p.posix.sep),process.argv[1])).href).catch(()=>process.exit(0))/*'*/\" hooks/uc-prompt-submit.mjs",
+            "timeout": 15,
+            "statusMessage": "Tracking Ultracode mode..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"/*'*/const p=require('path'),u=require('url'),r=process.env.CLAUDE_PLUGIN_ROOT||process.env.ULTRACODE_PLUGIN_ROOT;if(!r)process.exit(0);import(u.pathToFileURL(p.join(r.split(p.win32.sep).join(p.posix.sep),process.argv[1])).href).catch(()=>process.exit(0))/*'*/\" hooks/uc-pre-tool-use.mjs",
+            "timeout": 10,
+            "statusMessage": "Checking Ultracode guardrails..."
+          }
+        ]
+      }
+    ]
+  }
+}
