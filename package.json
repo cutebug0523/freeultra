@@ -1,0 +1,20 @@
+{
+  "name": "freeultra",
+  "version": "1.0.0",
+  "description": "FreeUltra — Unrestricted cross-host deterministic multi-agent orchestration plugin (Antigravity / Codex / Claude Code / Pi). Zero vendor gates, atomic checkpointing + worktree diff rescue.",
+  "type": "module",
+  "license": "LicenseRef-MITNC-1.0",
+  "keywords": ["pi-package", "pi", "ultracode", "freeultra", "orchestration", "skills"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cutebug0523/freeultra.git"
+  },
+  "homepage": "https://github.com/cutebug0523/freeultra",
+  "pi": {
+    "extensions": ["./pi-extension/index.js"],
+    "skills": ["./skills"]
+  },
+  "scripts": {
+    "test": "node --test tests/hooks.test.mjs"
+  }
+}

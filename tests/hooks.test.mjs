@@ -170,3 +170,42 @@ test('M3-1: install.mjs validates zero /Users/ paths, dry-run, and full sandbox 
   assert.ok(fs.existsSync(path.join(tmp, '.gemini/config/plugins/ultracode/plugin.json')));
   assert.ok(fs.existsSync(path.join(tmp, '.gemini/config/plugins/ultracode/skills/ultracode/scripts/ultracode_runtime.py')));
 });
+
+test('M3-2: pi-extension registers /ultracode & /freeultra commands and injects section in before_agent_start', async () => {
+  const mod = await import('../pi-extension/index.js');
+  assert.deepEqual(mod.parseUltracodeCommand('max'), { type: 'set-mode', mode: 'max' });
+  assert.deepEqual(mod.parseUltracodeCommand('resume run-9'), { type: 'resume', runId: 'run-9' });
+  assert.equal(mod.resolveSessionMode([{ type: 'custom', customType: 'freeultra-mode', data: { mode: 'review' } }]), 'review');
+
+  const commands = new Map();
+  const handlers = new Map();
+  const entries = [];
+  const statuses = [];
+  const fakePi = {
+    registerCommand: (name, spec) => commands.set(name, spec),
+    on: (ev, fn) => handlers.set(ev, fn),
+    appendEntry: (type, data) => entries.push({ type, data }),
+  };
+  mod.default(fakePi);
+  assert.ok(commands.has('ultracode'));
+  assert.ok(commands.has('freeultra'));
+
+  const ctx = {
+    ui: {
+      theme: { fg: (_k, s) => s },
+      setStatus: (k, v) => statuses.push([k, v]),
+      notify: () => {},
+    },
+    sessionManager: { getBranch: () => [] },
+  };
+  await handlers.get('session_start')({}, ctx);
+  assert.ok(statuses.some(([k, v]) => k === 'freeultra' && /MAX/.test(v)));
+
+  const ev = { systemPromptOptions: { sections: {} } };
+  await handlers.get('before_agent_start')(ev);
+  assert.match(ev.systemPromptOptions.sections.freeultra, /ULTRACODE MODE: MAX/);
+
+  await handlers.get('input')({ text: 'stop ultracode' }, ctx);
+  await handlers.get('before_agent_start')(ev);
+  assert.equal(ev.systemPromptOptions.sections.freeultra, undefined);
+});
