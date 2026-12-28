@@ -1,6 +1,6 @@
 {
   "name": "freeultra",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "FreeUltra — Unrestricted cross-host deterministic multi-agent orchestration plugin (Antigravity / Codex / Claude Code / Pi). Zero vendor gates, atomic checkpointing + worktree diff rescue.",
   "type": "module",
   "license": "LicenseRef-MITNC-1.0",

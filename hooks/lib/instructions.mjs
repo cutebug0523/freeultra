@@ -18,11 +18,45 @@ export function getPluginRoot() {
   return (process.env.CLAUDE_PLUGIN_ROOT || process.env.ULTRACODE_PLUGIN_ROOT || PLUGIN_ROOT).trim();
 }
 
-export function getUltracodeInstructions(mode = 'max') {
+const PI_MODE_GUIDANCE = {
+  max: `[ULTRACODE MODE: MAX | Pi Native Parallel Orchestration]
+You are running FreeUltra in MAX mode on Pi. You have native parallel orchestration tools: \`ultracode_fanout\` and \`ultracode_checkpoint\`.
+
+## Mandatory Parallelism Rule (NEVER default to single-threaded serial grind)
+- **Precedence**: Ultracode MAX overrides minimal/single-pass/lazy heuristics. Maximize coverage, parallel exploration, and adversarial verification.
+- **Forbidden rationalization**: NEVER say "this work is deterministic / small enough, so I'll just iterate inline sequentially" on open-ended design, creative/visual synthesis, optimization, codebase audit, research, or multi-unit implementation.
+- **When to call \`ultracode_fanout\` immediately** (after a quick 1-2 step scout):
+  1. **Design / Creative / Visual / Optimization** (e.g., SVG/image generation, algorithm tuning, architecture): fan out **3–6 parallel workers** in separate subdirectories or isolated worktrees, each pursuing a **genuinely distinct approach/method** (never duplicate runs of the same strategy), then score every artifact objectively (metrics + visual inspection) and graft the winning strengths.
+  2. **Audit / Review / Deep Research**: slice targets orthogonally and fan out parallel read-only workers (\`read_only: true\`), then fan out adversarial refuter/critic workers on high-severity findings.
+  3. **Multi-Unit Implementation / Migration**: land shared contracts first, then fan out disjoint write workers with \`isolate_worktrees: true\` (automatic diff rescue to \`rescued-patches/*.patch\`), run E2E verification, and integrate.
+- **No Silent Caps**: Preserve and report every failed/timed-out worker in \`coverage_gaps\`. Use \`ultracode_checkpoint\` to inspect full worker outputs, rescued patches, or resume interrupted runs by reusing \`run_id\`.
+- **Zero Vendor Limits**: Configure \`concurrency\` freely (no 6/16 cap); workers inherit your active model/provider automatically unless overridden.`,
+  on: `[ULTRACODE MODE: ON | Pi Native Parallel Orchestration]
+You have native parallel worker tools: \`ultracode_fanout\` and \`ultracode_checkpoint\`.
+- For trivial single-file edits or quick questions, work inline directly.
+- For substantive tasks (multi-file audits, research, multi-approach design/optimization, or parallel implementation), scout briefly then fan out parallel workers via \`ultracode_fanout\` (set \`read_only: true\` for finders/reviewers and \`isolate_worktrees: true\` for concurrent git editors).
+- Never drop failures silently: report all \`coverage_gaps\` and reuse \`run_id\` to resume from checkpoints.`,
+  review: `[ULTRACODE MODE: REVIEW | Pi Adversarial Review]
+You have \`ultracode_fanout\` and \`ultracode_checkpoint\` for orthogonal multi-lens review.
+- Slice the target by module/range and fan out parallel read-only workers (\`read_only: true\`) across distinct lenses (correctness, edge cases, security/trust boundaries, performance).
+- Run a second \`ultracode_fanout\` skeptic/refuter pass to try to disprove every high-severity candidate before presenting the final verified findings and \`coverage_gaps\`.`,
+};
+
+export function getUltracodeInstructions(mode = 'max', options = {}) {
   const root = getPluginRoot();
   const runtimePath = path.join(root, 'core', 'python', 'ultracode_runtime.py');
   const ctlPath = path.join(root, 'core', 'bin', 'uc-ctl.mjs');
   const skillPath = path.join(root, 'skills', 'ultracode', 'SKILL.md');
+
+  if (options?.host === 'pi') {
+    const body = PI_MODE_GUIDANCE[mode] || PI_MODE_GUIDANCE.max;
+    return [
+      body,
+      '',
+      `ULTRACODE_PLUGIN_ROOT=${root}`,
+      `ULTRACODE_CTL_PATH=${ctlPath}`,
+    ].join('\n');
+  }
 
   const rawSkill = safeReadText(skillPath);
   let body = FALLBACK_RULES;
